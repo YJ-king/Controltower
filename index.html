@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Control Tower: An Interactive Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Application Structure Plan: The SPA is structured as a top-to-bottom narrative scroll. It starts with the "Problem" (the chaos of manual multi-account management) to establish context. It then introduces Control Tower as the "Solution" and breaks it down into four "Pillars" (Landing Zone, Guardrails, Account Factory, IAM Identity Center) for in-depth explanation. A dedicated section visualizes the critical real-world IdP integration flow (Okta). Finally, it concludes with "The Impact," summarizing the benefits for different organizational roles. This structure was chosen to guide the user from a relatable problem to a structured solution and its tangible benefits, making complex concepts digestible. -->
+    <!-- Visualization & Content Choices: 
+        - The Challenge: Goal: Compare. Viz: Styled HTML blocks side-by-side to contrast chaotic manual setup vs. streamlined automated setup. Justification: A direct visual comparison is most effective for showing a before-and-after state without needing complex charts. Method: Tailwind CSS.
+        - Landing Zone Composition: Goal: Organize. Viz: Nested HTML divs styled with borders to represent the OU/Account hierarchy. Justification: This clearly shows composition and hierarchy without relying on prohibited SVG/Mermaid diagrams. Method: Tailwind CSS.
+        - Guardrails Compliance: Goal: Inform. Viz: Donut Chart showing a high-level compliance score. Justification: A donut chart is a simple, instantly readable way to convey a single, important proportion. Library: Chart.js/Canvas.
+        - Account Factory Speed: Goal: Compare. Viz: A "Big Number" stat with a simple HTML/CSS progress bar. Justification: Emphasizes the dramatic speed improvement more effectively than a complex chart. Method: Tailwind CSS.
+        - IAM Identity Center + Okta Flow: Goal: Organize. Viz: A vertical flowchart built with styled HTML divs and CSS pseudo-elements for connecting lines and arrows. Justification: This is the most effective way to depict a step-by-step process clearly while adhering to the NO SVG/Mermaid constraint. Method: Tailwind CSS.
+        - Team Benefits: Goal: Organize. Viz: Three distinct info cards with large Unicode icons. Justification: Simple cards allow for quick scanning and segmentation of information for different audiences. Method: Tailwind CSS.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+                max-height: 350px;
+            }
+        }
+        .flow-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 1rem;
+            bottom: 1rem;
+            width: 3px;
+            background-color: #74C6F1;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        .flow-arrow::after {
+            content: '▼';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #0079C6;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-[#EAF6FD] text-gray-800">
+
+    <header class="bg-[#00509D] text-white text-center py-16 px-4">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">AWS Control Tower</h1>
+        <p class="text-lg md:text-xl text-[#74C6F1]">멀티 계정 거버넌스의 모든 것: 한눈에 보기</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-[#00509D]">왜 Control Tower가 필요한가?</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-12">클라우드 환경이 확장될수록, 수십 개의 AWS 계정을 수동으로 관리하는 것은 비효율과 보안 위험을 초래합니다. Control Tower는 이 복잡성을 자동화로 해결합니다.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-red-500">
+                    <h3 class="text-xl font-bold text-red-600 mb-4">도전 과제: 수동 관리의 혼란</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-red-500 mr-2 font-bold">✗</span><span>일관성 없는 정책: 계정마다 다른 보안 설정</span></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-2 font-bold">✗</span><span>느린 확장성: 새 계정 생성에 수일 소요</span></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-2 font-bold">✗</span><span>복잡한 규제 준수: 중앙 모니터링 및 감사 어려움</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-green-500">
+                    <h3 class="text-xl font-bold text-green-600 mb-4">해결책: Control Tower 자동화</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-green-500 mr-2 font-bold">✓</span><span>중앙 집중식 가드레일: 모든 계정에 일관된 정책 강제</span></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2 font-bold">✓</span><span>표준화된 계정 팩토리: 몇 분 만에 규정을 준수하는 계정 생성</span></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2 font-bold">✓</span><span>자동화된 랜딩존: 보안 및 감사가 사전 구성된 환경</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12 text-[#00509D]">Control Tower 핵심 구성 요소</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-[#0079C6] mb-4">1. 랜딩존: 보안이 내재된 청사진</h3>
+                    <p class="mb-6 text-gray-600">Control Tower가 자동으로 구축하는 잘 설계된 멀티 계정 환경의 시작점입니다. 필수적인 OU와 계정이 모범 사례에 따라 자동으로 생성됩니다.</p>
+                    <div class="border-2 border-dashed border-[#00A5E0] rounded-lg p-4 bg-gray-50">
+                        <div class="font-bold text-lg text-center p-2 bg-[#00A5E0] text-white rounded">AWS Organization (Root)</div>
+                        <div class="relative pl-8 mt-4">
+                            <div class="font-semibold text-md p-2 bg-[#74C6F1] text-[#00509D] rounded mb-4">Security OU</div>
+                            <div class="relative pl-8">
+                                <div class="mb-2 p-2 bg-white rounded border border-[#74C6F1]"><strong>Audit 계정:</strong> 중앙 감사 및 보안 점검</div>
+                                <div class="p-2 bg-white rounded border border-[#74C6F1]"><strong>Log Archive 계정:</strong> 모든 로그의 중앙 보관소</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-[#0079C6] mb-4">2. 가드레일: 자동화된 클라우드 정책</h3>
+                    <p class="mb-6 text-gray-600">모든 계정이 반드시 준수해야 할 규칙을 중앙에서 설정하고, 위반 시 자동으로 탐지하거나 원천 차단합니다.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+                        <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                            <p class="text-4xl mb-2">🛑</p>
+                            <h4 class="font-bold text-red-800">예방적 가드레일</h4>
+                            <p class="text-sm text-red-700 mt-1">정책 위반 행위 사전 차단 (SCP 기반)</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <p class="text-4xl mb-2">🔎</p>
+                            <h4 class="font-bold text-blue-800">탐지적 가드레일</h4>
+                            <p class="text-sm text-blue-700 mt-1">규정 위반 리소스 즉시 탐지 (Config 규칙 기반)</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="chart-container">
+                            <canvas id="complianceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-[#0079C6] mb-4">3. 계정 팩토리: 표준화된 계정 생성</h3>
+                    <p class="mb-6 text-gray-600">사전 정의된 템플릿을 통해, 규정을 준수하는 AWS 계정을 몇 분 만에 셀프서비스로 생성하는 기능입니다.</p>
+                    <div class="text-center">
+                        <div class="text-6xl font-black text-[#0079C6]">95%</div>
+                        <p class="font-semibold text-gray-700 text-lg">더 빠른 계정 프로비저닝</p>
+                        <div class="w-full bg-gray-200 rounded-full h-4 mt-4">
+                            <div class="bg-gradient-to-r from-[#74C6F1] to-[#00A5E0] h-4 rounded-full" style="width: 5%"></div>
+                        </div>
+                        <div class="flex justify-between text-sm mt-2 px-1">
+                             <span class="text-[#00A5E0] font-bold">분 단위 (Minutes)</span>
+                             <span class="text-gray-500">일 단위 (Days)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-[#0079C6] mb-4">4. IAM Identity Center: 통합 접근 관리</h3>
+                    <p class="mb-6 text-gray-600">모든 AWS 계정에 대해 Single Sign-On (SSO)을 제공하며, Okta와 같은 외부 ID 공급자와 연동하여 사용자 정보를 자동으로 동기화합니다.</p>
+                    <div class="text-center relative pt-4 pb-12 flow-line">
+                        <div class="z-10 relative bg-white p-3 rounded-full border-2 border-[#0079C6] shadow-lg inline-block">👤 사용자</div>
+                        <div class="flow-arrow"></div>
+                        <div class="z-10 relative bg-white mt-12 p-3 rounded-lg border-2 border-[#0079C6] shadow-lg inline-block"><strong>Okta / IdP</strong> (SAML/SCIM)</div>
+                        <div class="flow-arrow"></div>
+                        <div class="z-10 relative bg-white mt-12 p-3 rounded-lg border-2 border-[#00A5E0] shadow-lg inline-block"><strong>IAM Identity Center</strong></div>
+                        <div class="flow-arrow"></div>
+                        <div class="z-10 relative flex justify-around mt-12 space-x-2">
+                             <div class="p-2 bg-[#EAF6FD] rounded-lg border border-[#74C6F1]">계정 A</div>
+                             <div class="p-2 bg-[#EAF6FD] rounded-lg border border-[#74C6F1]">계정 B</div>
+                             <div class="p-2 bg-[#EAF6FD] rounded-lg border border-[#74C6F1]">계정 C</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-12 text-[#00509D]">기대 효과: 조직 전체의 성장 가속화</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-6xl mb-4">🚀</p>
+                    <h3 class="text-xl font-bold text-[#0079C6] mb-2">개발팀 (Development)</h3>
+                    <p class="text-gray-600">필요한 환경을 몇 분 만에 생성하여 혁신에 집중하고, 비즈니스 변화에 민첩하게 대응할 수 있습니다.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-6xl mb-4">🛡️</p>
+                    <h3 class="text-xl font-bold text-[#0079C6] mb-2">인프라 & 보안팀</h3>
+                    <p class="text-gray-600">반복적인 수동 작업을 자동화하고, 모든 환경에 일관된 보안 정책을 강제하여 리스크를 최소화합니다.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-6xl mb-4">📈</p>
+                    <h3 class="text-xl font-bold text-[#0079C6] mb-2">비즈니스 & 경영진</h3>
+                    <p class="text-gray-600">클라우드 전반의 보안 수준을 상향 평준화하고, 안정적인 기술 기반 위에서 비즈니스 성장을 가속화합니다.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#00509D] text-white text-center py-8 mt-20">
+        <p>AWS Control Tower: Secure, Well-Architected, Multi-Account Environments Made Easy.</p>
+    </footer>
+
+    <script>
+        const mandatoryTooltipOptions = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const complianceCtx = document.getElementById('complianceChart').getContext('2d');
+        const complianceChart = new Chart(complianceCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['준수', '위반'],
+                datasets: [{
+                    label: '규정 준수 상태',
+                    data: [98, 2],
+                    backgroundColor: ['#00A5E0', '#FF6B6B'],
+                    borderColor: ['#FFFFFF', '#FFFFFF'],
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                ...mandatoryTooltipOptions,
+                plugins: {
+                    ...mandatoryTooltipOptions.plugins,
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            boxWidth: 15,
+                            font: {
+                                size: 14
+                            }
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: '전체 계정 규정 준수 현황',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        padding: {
+                            top: 10,
+                            bottom: 10
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
